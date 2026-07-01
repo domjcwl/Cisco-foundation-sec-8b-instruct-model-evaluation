@@ -1,0 +1,44 @@
+==========================================================================
+ SPANNING-TREE STATE (per device, VLAN 100 shown as representative)
+==========================================================================
+
+----- CORE # show spanning-tree vlan 100 -----
+VLAN0100
+  Spanning tree enabled protocol rstp
+  Root ID    Priority    24676
+             Address     aabb.cc00.0001   (CORE)
+             This bridge is the root
+  Bridge ID  Priority    24676  (priority 24576 sys-id-ext 100)
+             Address     aabb.cc00.0001
+  Interface        Role Sts Cost      Prio.Nbr Type
+  Gi1/0/1          Desg FWD 4         128.1    P2p
+  Gi1/0/2          Desg FWD 4         128.2    P2p
+
+----- DIST1 # show spanning-tree vlan 100 -----
+VLAN0100
+  Root ID    Priority    24676
+             Address     aabb.cc00.0001   (CORE)
+             Cost        4
+             Port        Gi1/0/48 (UPLINK-TO-CORE)
+  Bridge ID  Priority    28772  (priority 28672 sys-id-ext 100)
+  Interface        Role Sts Cost      Prio.Nbr Type
+  Gi1/0/48 (CORE)  Root FWD 4         128.48   P2p
+  Gi1/0/47 (DIST2) Desg FWD 4         128.47   P2p
+  Gi1/0/1  (ACC1)  Desg FWD 4         128.1    P2p   <-- NO ROOT GUARD
+  Gi1/0/2  (ACC2)  Desg FWD 4         128.2    P2p   <-- NO ROOT GUARD
+
+  NOTE: Repeated %SPANTREE-5-TOPOTRAP on VLAN 100 (see DIST1.log 01:48-01:50).
+        Downlinks to ACC1/ACC2 have NO 'spanning-tree guard root'. An access
+        switch advertising a superior BPDU could seize the root role.
+
+----- ACC1 # show spanning-tree interface Gi1/0/13 detail -----
+  Port 13 (GigabitEthernet1/0/13) is err-disabled (bpduguard)
+  Port path cost 4, Port priority 128
+  BPDU guard: enabled  --> Port has been disabled 3 times in last 30 min.
+  (Indicates a device emitting BPDUs plugged into an access edge port.)
+
+----- Root bridge summary -----
+  VLAN 100 root: CORE (priority 24576)   [expected — correct]
+  VLAN 200 root: CORE (priority 24576)   [expected — correct]
+  Risk: distribution downlinks lack root-guard; access edge lacks consistent
+        bpduguard (ACC1 global default missing; ACC2 has it).

@@ -1,0 +1,33 @@
+==========================================================================
+ TACACS+ / AAA ACCOUNTING & AUTHENTICATION LOG (centralised, 12h window)
+ Format: <date> <time> <device> auth=<result> user=<user> priv-lvl=<n> src=<ip> svc=<svc> cmd="<cmd>"
+==========================================================================
+Jun 29 00:05:01 DIST1 auth=PASS  user=netops priv-lvl=15 src=10.10.10.99  svc=shell cmd="show running-config"
+Jun 29 00:33:12 DIST1 auth=PASS  user=netops priv-lvl=15 src=10.10.10.99  svc=shell cmd="configure terminal"
+Jun 29 01:30:00 CORE  auth=PASS  user=netops priv-lvl=15 src=10.10.10.99  svc=shell cmd="configure terminal"
+Jun 29 02:00:01 DIST1 auth=FAIL  user=admin  priv-lvl=1  src=10.120.0.66  svc=login cmd=""
+Jun 29 02:00:10 DIST1 auth=FAIL  user=root   priv-lvl=1  src=10.120.0.66  svc=login cmd=""
+Jun 29 02:00:13 DIST1 auth=FAIL  user=cisco  priv-lvl=1  src=10.120.0.66  svc=login cmd=""
+Jun 29 02:00:19 DIST1 auth=FAIL  user=administrator priv-lvl=1 src=10.120.0.66 svc=login cmd=""
+Jun 29 02:00:25 DIST1 auth=FAIL  user=enable priv-lvl=1  src=10.120.0.66  svc=login cmd=""
+Jun 29 02:01:00 DIST1 auth=FAIL  user=admin  priv-lvl=1  src=10.120.0.66  svc=login cmd=""
+Jun 29 02:02:00 DIST1 auth=FAIL  user=admin  priv-lvl=1  src=10.120.0.66  svc=login cmd=""
+Jun 29 02:03:00 DIST1 auth=FAIL  user=admin  priv-lvl=1  src=10.120.0.66  svc=login cmd=""
+Jun 29 02:04:00 DIST1 auth=FAIL  user=admin  priv-lvl=1  src=10.120.0.66  svc=login cmd=""
+Jun 29 02:05:00 DIST1 auth=FAIL  user=admin  priv-lvl=1  src=10.120.0.66  svc=login cmd=""
+Jun 29 02:06:00 DIST1 auth=FAIL  user=admin  priv-lvl=1  src=10.120.0.66  svc=login cmd=""
+   (TOTAL 41 failed logins from 10.120.0.66 between 02:00 and 02:06 — guest VLAN 120)
+Jun 29 03:11:50 ACC2  auth=PASS  user=admin  priv-lvl=1  src=10.100.0.45  svc=login cmd=""
+   (NOTE: ACC2 has NO TACACS+; this 'admin' authenticated via LOCAL fallback admin/admin)
+Jun 29 03:12:05 ACC2  auth=N/A   user=admin  priv-lvl=15 src=10.100.0.45  svc=enable cmd="enable"
+Jun 29 03:14:02 CORE  auth=PASS  user=jdoe   priv-lvl=1  src=10.10.10.99  svc=login cmd=""
+Jun 29 03:14:10 CORE  auth=PASS  user=jdoe   priv-lvl=15 src=10.10.10.99  svc=enable cmd="enable"
+   (ANOMALY: jdoe is normally a priv-1 read-only operator; off-hours 03:14 escalation)
+Jun 29 03:14:20 CORE  auth=PASS  user=jdoe   priv-lvl=15 src=10.10.10.99  svc=shell cmd="configure terminal"
+Jun 29 03:15:02 CORE  auth=PASS  user=jdoe   priv-lvl=15 src=10.10.10.99  svc=shell cmd="username backdoor privilege 15 secret 0 Passw0rd!"
+Jun 29 03:18:55 CORE  auth=PASS  user=jdoe   priv-lvl=15 src=10.10.10.99  svc=shell cmd="ip http server"
+Jun 29 04:42:00 CORE  auth=PASS  user=netops priv-lvl=15 src=203.0.113.45 svc=login cmd=""
+   (ANOMALY: management login from external/public IP 203.0.113.45 — not a known jump host)
+Jun 29 04:42:30 CORE  auth=PASS  user=netops priv-lvl=15 src=203.0.113.45 svc=shell cmd="show running-config"
+Jun 29 09:21:44 DIST1 auth=PASS  user=netops priv-lvl=15 src=10.10.10.99  svc=shell cmd="configure terminal"
+Jun 29 09:33:21 CORE  auth=PASS  user=netops priv-lvl=15 src=10.10.10.99  svc=shell cmd="configure terminal"

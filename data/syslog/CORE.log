@@ -1,0 +1,17 @@
+Jun 29 00:01:00 CORE %OSPF-5-ADJCHG: Process 1, Nbr 10.255.0.21 on GigabitEthernet1/0/1 from LOADING to FULL, Loading Done
+Jun 29 00:01:05 CORE %OSPF-5-ADJCHG: Process 1, Nbr 10.255.0.22 on GigabitEthernet1/0/2 from LOADING to FULL, Loading Done
+Jun 29 01:30:00 CORE %SYS-5-CONFIG_I: Configured from console by netops on vty0 (10.10.10.99)
+Jun 29 02:50:14 CORE %SYS-1-CPURISINGTHRESHOLD: Threshold: Total CPU Utilization(Total/Intr): 95%/40% exceeded for 60 seconds
+Jun 29 02:51:14 CORE %SYS-1-CPURISINGTHRESHOLD: Threshold: Total CPU Utilization(Total/Intr): 96%/42% exceeded for 120 seconds
+Jun 29 02:53:00 CORE %SNMP-3-INPUT_QFULL_ERR: Packet dropped due to input queue full
+Jun 29 02:55:01 CORE %SYS-1-CPUFALLINGTHRESHOLD: Threshold: Total CPU Utilization(Total/Intr) fell below 60%
+Jun 29 03:14:02 CORE %SEC_LOGIN-5-LOGIN_SUCCESS: Login Success [user: jdoe] [Source: 10.10.10.99] [localport: 22] at 03:14:02
+Jun 29 03:14:20 CORE %SYS-5-CONFIG_I: Configured from console by jdoe on vty0 (10.10.10.99)
+Jun 29 03:18:55 CORE %SYS-5-CONFIG_I: Configured from console by jdoe on vty0 (10.10.10.99)
+Jun 29 04:42:00 CORE %SEC_LOGIN-5-LOGIN_SUCCESS: Login Success [user: netops] [Source: 203.0.113.45] [localport: 22] at 04:42:00
+Jun 29 04:42:30 CORE %SYS-6-LOGGINGHOST_STARTSTOP: Logging to host 10.200.0.50 port 514 started
+Jun 29 06:00:00 CORE %SYS-6-CLOCKUPDATE: System clock updated from NTP server 10.10.10.5
+Jun 29 08:00:00 CORE %HTTP-6-SERVER_START: HTTP server started on port 80
+Jun 29 09:33:21 CORE %SYS-5-CONFIG_I: Configured from console by netops on vty0 (10.10.10.99)
+Jun 29 10:45:00 CORE %SYS-1-CPURISINGTHRESHOLD: Threshold: Total CPU Utilization(Total/Intr): 91%/38% exceeded for 60 seconds
+Jun 29 10:46:30 CORE %SYS-1-CPUFALLINGTHRESHOLD: Threshold: Total CPU Utilization(Total/Intr) fell below 60%

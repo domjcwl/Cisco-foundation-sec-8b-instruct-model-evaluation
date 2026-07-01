@@ -1,0 +1,22 @@
+# Secrets — NEVER commit
+.env
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+env/
+
+# RAG index artifacts (rebuildable)
+rag/faiss_index/
+
+# Saved runs (optional — comment out if you want to version them)
+runs/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

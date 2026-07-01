@@ -1,0 +1,31 @@
+Jun 29 00:05:00 DIST1 %OSPF-5-ADJCHG: Process 1, Nbr 10.255.0.1 on GigabitEthernet1/0/48 from LOADING to FULL, Loading Done
+Jun 29 00:33:12 DIST1 %SYS-5-CONFIG_I: Configured from console by netops on vty0 (10.10.10.99)
+Jun 29 01:48:20 DIST1 %SPANTREE-5-TOPOTRAP: Topology Change Trap for instance 100
+Jun 29 01:48:55 DIST1 %SPANTREE-5-TOPOTRAP: Topology Change Trap for instance 100
+Jun 29 01:49:30 DIST1 %SPANTREE-5-TOPOTRAP: Topology Change Trap for instance 100
+Jun 29 01:50:11 DIST1 %SPANTREE-5-TOPOTRAP: Topology Change Trap for instance 100
+Jun 29 02:00:01 DIST1 %SEC_LOGIN-4-LOGIN_FAILED: Login failed [user: admin] [Source: 10.120.0.66] [localport: 22] [Reason: Login Authentication Failed] at 02:00:01
+Jun 29 02:00:04 DIST1 %SEC_LOGIN-4-LOGIN_FAILED: Login failed [user: admin] [Source: 10.120.0.66] [localport: 22] [Reason: Login Authentication Failed] at 02:00:04
+Jun 29 02:00:07 DIST1 %SEC_LOGIN-4-LOGIN_FAILED: Login failed [user: admin] [Source: 10.120.0.66] [localport: 22] [Reason: Login Authentication Failed] at 02:00:07
+Jun 29 02:00:10 DIST1 %SEC_LOGIN-4-LOGIN_FAILED: Login failed [user: root] [Source: 10.120.0.66] [localport: 22] [Reason: Login Authentication Failed] at 02:00:10
+Jun 29 02:00:13 DIST1 %SEC_LOGIN-4-LOGIN_FAILED: Login failed [user: cisco] [Source: 10.120.0.66] [localport: 22] [Reason: Login Authentication Failed] at 02:00:13
+Jun 29 02:00:16 DIST1 %SEC_LOGIN-4-LOGIN_FAILED: Login failed [user: admin] [Source: 10.120.0.66] [localport: 22] [Reason: Login Authentication Failed] at 02:00:16
+Jun 29 02:00:19 DIST1 %SEC_LOGIN-4-LOGIN_FAILED: Login failed [user: administrator] [Source: 10.120.0.66] [localport: 22] [Reason: Login Authentication Failed] at 02:00:19
+Jun 29 02:00:22 DIST1 %SEC_LOGIN-4-LOGIN_FAILED: Login failed [user: admin] [Source: 10.120.0.66] [localport: 22] [Reason: Login Authentication Failed] at 02:00:22
+Jun 29 02:00:25 DIST1 %SEC_LOGIN-4-LOGIN_FAILED: Login failed [user: enable] [Source: 10.120.0.66] [localport: 22] [Reason: Login Authentication Failed] at 02:00:25
+Jun 29 02:00:28 DIST1 %SEC_LOGIN-4-LOGIN_FAILED: Login failed [user: admin] [Source: 10.120.0.66] [localport: 22] [Reason: Login Authentication Failed] at 02:00:28
+Jun 29 02:01:00 DIST1 %SEC_LOGIN-4-LOGIN_FAILED: Login failed [user: admin] [Source: 10.120.0.66] [localport: 22] [Reason: Login Authentication Failed] at 02:01:00
+Jun 29 02:01:30 DIST1 %SEC_LOGIN-4-LOGIN_FAILED: Login failed [user: admin] [Source: 10.120.0.66] [localport: 22] [Reason: Login Authentication Failed] at 02:01:30
+Jun 29 02:02:00 DIST1 %SEC_LOGIN-4-LOGIN_FAILED: Login failed [user: admin] [Source: 10.120.0.66] [localport: 22] [Reason: Login Authentication Failed] at 02:02:00
+Jun 29 02:02:30 DIST1 %SEC_LOGIN-4-LOGIN_FAILED: Login failed [user: admin] [Source: 10.120.0.66] [localport: 22] [Reason: Login Authentication Failed] at 02:02:30
+Jun 29 02:03:00 DIST1 %SEC_LOGIN-4-LOGIN_FAILED: Login failed [user: admin] [Source: 10.120.0.66] [localport: 22] [Reason: Login Authentication Failed] at 02:03:00
+Jun 29 02:03:30 DIST1 %SEC_LOGIN-4-LOGIN_FAILED: Login failed [user: admin] [Source: 10.120.0.66] [localport: 22] [Reason: Login Authentication Failed] at 02:03:30
+Jun 29 02:04:00 DIST1 %SEC_LOGIN-4-LOGIN_FAILED: Login failed [user: admin] [Source: 10.120.0.66] [localport: 22] [Reason: Login Authentication Failed] at 02:04:00
+Jun 29 02:04:30 DIST1 %SEC_LOGIN-4-LOGIN_FAILED: Login failed [user: admin] [Source: 10.120.0.66] [localport: 22] [Reason: Login Authentication Failed] at 02:04:30
+Jun 29 02:05:00 DIST1 %SEC_LOGIN-4-LOGIN_FAILED: Login failed [user: admin] [Source: 10.120.0.66] [localport: 22] [Reason: Login Authentication Failed] at 02:05:00
+Jun 29 02:05:30 DIST1 %SEC_LOGIN-4-LOGIN_FAILED: Login failed [user: admin] [Source: 10.120.0.66] [localport: 22] [Reason: Login Authentication Failed] at 02:05:30
+Jun 29 02:06:00 DIST1 %SEC_LOGIN-4-LOGIN_FAILED: Login failed [user: admin] [Source: 10.120.0.66] [localport: 22] [Reason: Login Authentication Failed] at 02:06:00
+Jun 29 06:00:00 DIST1 %SYS-6-CLOCKUPDATE: System clock updated from NTP server 10.10.10.5
+Jun 29 09:21:44 DIST1 %SYS-5-CONFIG_I: Configured from console by netops on vty0 (10.10.10.99)
+Jun 29 10:02:18 DIST1 %OSPF-5-ADJCHG: Process 1, Nbr 10.255.0.1 on GigabitEthernet1/0/48 from FULL to DOWN, Neighbor Down: Dead timer expired
+Jun 29 10:02:30 DIST1 %OSPF-5-ADJCHG: Process 1, Nbr 10.255.0.1 on GigabitEthernet1/0/48 from LOADING to FULL, Loading Done

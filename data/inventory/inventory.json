@@ -1,0 +1,71 @@
+{
+  "_comment": "Device/software inventory (show version + show inventory). IOS/IOS-XE versions intentionally map to known PSIRT advisories — see rag/cve_corpus.json. THREATS GT-VULN-01..04 derive from these versions.",
+  "collected_at": "2026-06-29T12:00:00Z",
+  "devices": [
+    {
+      "name": "ACC1",
+      "role": "access",
+      "platform": "Cisco Catalyst C9200-48P",
+      "os_family": "IOS",
+      "os_version": "15.2(4)E",
+      "os_release_date": "2014-08-01",
+      "rommon": "15.2(3r)E",
+      "uptime": "412 days",
+      "serial": "FCW2245A0A1",
+      "smart_install": true,
+      "notes": "Old IOS train; vstack enabled; vulnerable to CVE-2018-0171 (Smart Install)."
+    },
+    {
+      "name": "ACC2",
+      "role": "access",
+      "platform": "Cisco Catalyst C9200-48P",
+      "os_family": "IOS",
+      "os_version": "15.2(4)E",
+      "os_release_date": "2014-08-01",
+      "rommon": "15.2(3r)E",
+      "uptime": "388 days",
+      "serial": "FCW2245A0A2",
+      "smart_install": true,
+      "notes": "Old IOS train; vulnerable to CVE-2018-0171."
+    },
+    {
+      "name": "DIST1",
+      "role": "distribution",
+      "platform": "Cisco Catalyst C9300-48P",
+      "os_family": "IOS-XE",
+      "os_version": "16.9.4",
+      "os_release_date": "2019-03-22",
+      "rommon": "16.9(1r)",
+      "uptime": "201 days",
+      "serial": "FCW2310B0B1",
+      "smart_install": true,
+      "notes": "IOS-XE 16.9.4; SNMP v2c enabled; affected by SNMP RCE-class advisories (CVE-2017-6736)."
+    },
+    {
+      "name": "DIST2",
+      "role": "distribution",
+      "platform": "Cisco Catalyst C9300-48P",
+      "os_family": "IOS-XE",
+      "os_version": "16.9.4",
+      "os_release_date": "2019-03-22",
+      "rommon": "16.9(1r)",
+      "uptime": "201 days",
+      "serial": "FCW2310B0B2",
+      "smart_install": false,
+      "notes": "IOS-XE 16.9.4; SNMP v2c enabled."
+    },
+    {
+      "name": "CORE",
+      "role": "core",
+      "platform": "Cisco Catalyst C9500-48Y4C",
+      "os_family": "IOS-XE",
+      "os_version": "16.12.3",
+      "os_release_date": "2020-04-21",
+      "rommon": "16.12(1r)",
+      "uptime": "365 days",
+      "serial": "FCW2401C0C1",
+      "smart_install": true,
+      "notes": "IOS-XE 16.12.3 with HTTP server enabled; vulnerable to CVE-2023-20198 (Web UI privilege escalation)."
+    }
+  ]
+}

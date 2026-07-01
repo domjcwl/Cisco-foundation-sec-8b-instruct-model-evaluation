@@ -1,0 +1,101 @@
+# =========================================================================
+# Campus Security Agent — static configuration
+# Topology, paths, severity model, and the campus IP addressing scheme.
+# =========================================================================
+
+campus_name: "Cisco Campus — Building A"
+
+# -------------------------------------------------------------------------
+# Topology (mirrors the user-provided spec exactly)
+# -------------------------------------------------------------------------
+topology:
+  devices:
+    - name: ACC1
+      role: access
+      uplinks: [DIST1, DIST2]      # ACC1 dual-homed to both distribution switches
+      peers: []
+    - name: ACC2
+      role: access
+      uplinks: [DIST1, DIST2]      # ACC2 dual-homed to both distribution switches
+      peers: []
+    - name: DIST1
+      role: distribution
+      uplinks: [CORE]
+      peers: [DIST2]               # lateral peer link to DIST2
+    - name: DIST2
+      role: distribution
+      uplinks: [CORE]
+      peers: [DIST1]               # lateral peer link to DIST1
+    - name: CORE
+      role: core
+      uplinks: []                  # top of the campus
+
+# -------------------------------------------------------------------------
+# Invented (coherent) campus addressing scheme — referenced by stub configs
+# so findings can cite real-looking addresses.
+# -------------------------------------------------------------------------
+addressing:
+  mgmt_vlan: 10
+  mgmt_subnet: "10.10.10.0/24"      # OOB / in-band management
+  mgmt_ips:
+    ACC1: "10.10.10.11"
+    ACC2: "10.10.10.12"
+    DIST1: "10.10.10.21"
+    DIST2: "10.10.10.22"
+    CORE: "10.10.10.1"
+  loopbacks:
+    ACC1: "10.255.0.11"
+    ACC2: "10.255.0.12"
+    DIST1: "10.255.0.21"
+    DIST2: "10.255.0.22"
+    CORE: "10.255.0.1"
+  user_vlans:
+    employees: {id: 100, subnet: "10.100.0.0/24"}
+    voice:     {id: 110, subnet: "10.110.0.0/24"}
+    guest:     {id: 120, subnet: "10.120.0.0/24"}
+    servers:   {id: 200, subnet: "10.200.0.0/24"}
+  ntp_servers: ["10.10.10.5", "10.10.10.6"]
+  syslog_server: "10.200.0.50"
+  splunk_hec: "10.200.0.55"
+  tacacs_server: "10.200.0.60"
+  snmp_nms: "10.200.0.70"
+
+# -------------------------------------------------------------------------
+# Paths (relative to project root)
+# -------------------------------------------------------------------------
+paths:
+  data_dir: "data"
+  configs_dir: "data/configs"
+  syslog_dir: "data/syslog"
+  topology_dir: "data/topology"
+  aaa_dir: "data/aaa"
+  inventory_file: "data/inventory/inventory.json"
+  ground_truth_file: "data/ground_truth/threats.json"
+  cve_corpus_file: "rag/cve_corpus.json"
+  faiss_index_dir: "rag/faiss_index"
+  runs_dir: "runs"
+
+# -------------------------------------------------------------------------
+# Severity model (used for risk posture scoring + metrics)
+# -------------------------------------------------------------------------
+severity:
+  order: ["critical", "high", "medium", "low", "info"]
+  weights:               # used for the weighted risk posture score
+    critical: 10
+    high: 6
+    medium: 3
+    low: 1
+    info: 0
+
+# -------------------------------------------------------------------------
+# RAG retrieval settings
+# -------------------------------------------------------------------------
+rag:
+  top_k: 6                 # CVE chunks retrieved per vuln-intel query
+  chunk_strategy: "per_cve"   # one document per CVE record
+  # Max characters of a CVE document actually sent to the embedding model.
+  # MiniLM-L6-v2 has a 256-token context window. Security text (CVE IDs, version
+  # strings) is token-dense (~2.5 chars/token), so 600 chars stays safely under
+  # 256 tokens. The FULL document is still stored/shown to the LLM; only the
+  # embedding INPUT is truncated. Raise this if you host a longer-context embedder.
+  embed_max_chars: 600

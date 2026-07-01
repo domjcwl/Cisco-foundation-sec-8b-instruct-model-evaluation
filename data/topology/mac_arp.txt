@@ -1,0 +1,30 @@
+==========================================================================
+ MAC ADDRESS TABLES & ARP TABLES (selected, campus-wide)
+==========================================================================
+
+----- ACC2 # show mac address-table interface Gi1/0/6 (VLAN 100) -----
+  NOTE: 240+ MACs learned on a single edge port — consistent with MAC
+        flooding / CAM overflow (see syslog %MAC_LIMIT-4-PORT_EXCEED).
+Vlan    Mac Address       Type        Ports
+100     0011.2233.4400    DYNAMIC     Gi1/0/6
+100     0011.2233.4401    DYNAMIC     Gi1/0/6
+100     0011.2233.4402    DYNAMIC     Gi1/0/6
+... (237 additional randomized source MACs on Gi1/0/6) ...
+100     0011.2233.46f0    DYNAMIC     Gi1/0/6
+
+----- DIST1 # show ip arp (VLAN 100 excerpt) -----
+Protocol  Address         Age (min)  Hardware Addr   Type   Interface
+Internet  10.100.0.1            -    0000.0c07.ac64  ARPA   Vlan100   (HSRP vIP)
+Internet  10.100.0.2            -    aabb.cc00.0100  ARPA   Vlan100
+Internet  10.100.0.45          12    dead.beef.0045  ARPA   Vlan100
+Internet  10.100.0.66           2    dead.beef.0066  ARPA   Vlan100
+
+----- DIST1 # show ip arp (suspicious duplicate / possible ARP spoof) -----
+  NOTE: gateway 10.100.0.1 (HSRP vIP) ALSO seen with a second MAC on Gi1/0/1.
+Internet  10.100.0.1            0    1234.5678.9abc  ARPA   Vlan100   <-- ANOMALY
+  (No Dynamic ARP Inspection configured — cannot validate ARP bindings.)
+
+----- DIST2 # show ip arp (guest VLAN 120) -----
+Protocol  Address         Age (min)  Hardware Addr   Type   Interface
+Internet  10.120.0.1            -    aabb.cc00.0120  ARPA   Vlan120
+Internet  10.120.0.66           5    6666.6666.6666  ARPA   Vlan120   (brute-force src)

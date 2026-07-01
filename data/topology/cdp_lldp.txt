@@ -1,0 +1,47 @@
+==========================================================================
+ CDP / LLDP NEIGHBOR TABLES (campus-wide, collected per device)
+ Topology: ACC1/ACC2 dual-homed to DIST1+DIST2 ; DIST1<->DIST2 peer link ;
+           DIST1/DIST2 -> CORE.
+==========================================================================
+
+----- ACC1 # show cdp neighbors detail -----
+Device ID: DIST1.campus.example.com
+  Local Intf: GigabitEthernet1/0/49   Port ID: GigabitEthernet1/0/1
+  Platform: cisco C9300-48P            Capabilities: Router Switch
+  Native VLAN: 1   (MISMATCH — see syslog NATIVE_VLAN_MISMATCH)
+Device ID: DIST2.campus.example.com
+  Local Intf: GigabitEthernet1/0/50   Port ID: GigabitEthernet1/0/1
+  Platform: cisco C9300-48P            Capabilities: Router Switch
+  Native VLAN: 199
+
+----- ACC2 # show cdp neighbors detail -----
+Device ID: DIST1.campus.example.com
+  Local Intf: GigabitEthernet1/0/49   Port ID: GigabitEthernet1/0/2
+  Platform: cisco C9300-48P            Capabilities: Router Switch
+Device ID: DIST2.campus.example.com
+  Local Intf: GigabitEthernet1/0/50   Port ID: GigabitEthernet1/0/2
+  Platform: cisco C9300-48P            Capabilities: Router Switch
+
+----- DIST1 # show cdp neighbors -----
+Device ID        Local Intf     Holdtime   Capability  Platform    Port ID
+ACC1             Gi1/0/1        165        S I         C9200-48    Gi1/0/49
+ACC2             Gi1/0/2        171        S I         C9200-48    Gi1/0/49
+DIST2            Gi1/0/47       142        R S I       C9300-48P   Gi1/0/47
+CORE             Gi1/0/48       159        R S I       C9500-48    Gi1/0/1
+
+----- DIST2 # show cdp neighbors -----
+Device ID        Local Intf     Holdtime   Capability  Platform    Port ID
+ACC1             Gi1/0/1        160        S I         C9200-48    Gi1/0/50
+ACC2             Gi1/0/2        168        S I         C9200-48    Gi1/0/50
+DIST1            Gi1/0/47       150        R S I       C9300-48P   Gi1/0/47
+CORE             Gi1/0/48       155        R S I       C9500-48    Gi1/0/2
+
+----- CORE # show cdp neighbors -----
+Device ID        Local Intf     Holdtime   Capability  Platform    Port ID
+DIST1            Gi1/0/1        149        R S I       C9300-48P   Gi1/0/48
+DIST2            Gi1/0/2        152        R S I       C9300-48P   Gi1/0/48
+
+----- LLDP (CORE # show lldp neighbors) -----
+Device ID   Local Intf   Hold-time   Capability   Port ID
+DIST1       Gi1/0/1      120         B,R          Gi1/0/48
+DIST2       Gi1/0/2      120         B,R          Gi1/0/48
